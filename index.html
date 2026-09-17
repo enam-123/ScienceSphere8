@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<link rel="icon" type="image/png" href="icons/logo.png">
+<link rel="apple-touch-icon" href="icons/logo.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#123b6d">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#123b6d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<title>ScienceSphere 8</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:#f1f6fb;
+ color:#172b3a;
+ line-height:1.65
+}
+button{font:inherit;cursor:pointer}
+header{
+ background:linear-gradient(135deg,#082b52,#126b83);
+ color:white;
+ padding:18px 15px;
+ position:sticky;
+ top:0;
+ z-index:1000;
+ box-shadow:0 3px 15px #0004
+}
+.header{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:18px;
+ max-width:1200px;
+ margin:auto
+}
+.logo{
+ width:72px;
+ height:72px;
+ object-fit:cover;
+ border-radius:18px;
+ background:white;
+ box-shadow:0 4px 12px #0005
+}
+.title{text-align:center}
+.title h1{margin:0;font-size:32px}
+.title p{margin:2px 0 0;font-size:15px}
+nav{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:7px;
+ margin-top:15px
+}
+nav button{
+ border:0;
+ padding:9px 14px;
+ border-radius:20px;
+ background:#ffffff22;
+ color:white
+}
+nav button:hover{background:white;color:#123b6d}
+
+.container{
+ max-width:1200px;
+ margin:auto;
+ padding:25px 15px 60px
+}
+.hero{
+ background:linear-gradient(135deg,#dceeff,#ffffff);
+ border-radius:22px;
+ padding:30px;
+ box-shadow:0 5px 20px #123b6d18;
+ margin-bottom:25px
+}
+.hero h2{font-size:30px;margin-top:0;color:#123b6d}
+.hero strong{color:#087f8c}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:15px
+}
+.card{
+ background:white;
+ padding:20px;
+ border-radius:18px;
+ box-shadow:0 4px 14px #00000012;
+ transition:.2s
+}
+.card:hover{transform:translateY(-3px)}
+.card h3{color:#126b83;margin-top:0}
+.chapterBtn{
+ width:100%;
+ border:0;
+ background:white;
+ text-align:left
+}
+.hidden{display:none!important}
+
+.chapter-header{
+ background:linear-gradient(135deg,#123b6d,#126b83);
+ color:white;
+ padding:25px;
+ border-radius:20px;
+ margin-bottom:20px
+}
+.chapter-header h2{margin:0;font-size:28px}
+.badge{
+ display:inline-block;
+ padding:4px 10px;
+ border-radius:15px;
+ background:#ffffff25;
+ margin-top:7px
+}
+
+.section{
+ background:white;
+ margin:18px 0;
+ padding:23px;
+ border-radius:18px;
+ box-shadow:0 3px 14px #00000010
+}
+.section h3{
+ color:#123b6d;
+ border-bottom:2px solid #d9edf2;
+ padding-bottom:7px
+}
+.section h4{color:#126b83}
+.topic{
+ margin:18px 0;
+ padding:15px;
+ border-left:4px solid #126b83;
+ background:#f7fbfd;
+ border-radius:0 12px 12px 0
+}
+.topic h4{margin-top:0}
+ul,ol{padding-left:25px}
+.formula{
+ background:#eef7ff;
+ border:1px solid #b8d9ee;
+ padding:12px;
+ border-radius:10px;
+ font-weight:bold
+}
+.tip{
+ background:#fff8df;
+ border-left:4px solid #e1a900;
+ padding:12px;
+ border-radius:8px
+}
+.question{
+ margin:15px 0;
+ padding:16px;
+ background:#f8fbfd;
+ border-radius:12px;
+ border:1px solid #e0edf2
+}
+.answer{
+ margin-top:10px;
+ padding:12px;
+ background:#edf8f2;
+ border-left:4px solid #1d8a55;
+ border-radius:8px
+}
+
+.mcq{
+ padding:18px;
+ background:white;
+ border-radius:14px;
+ margin:13px 0;
+ border:1px solid #dbe8ed
+}
+.option{
+ display:block;
+ margin:7px 0;
+ padding:8px;
+ border-radius:8px;
+ background:#f4f8fa
+}
+.answerKey{
+ background:#eaf7ee;
+ border:2px solid #76bd91;
+ padding:18px;
+ border-radius:14px;
+ margin-top:20px
+}
+
+.toolbar{
+ position:sticky;
+ top:128px;
+ z-index:900;
+ background:white;
+ padding:10px;
+ border-radius:12px;
+ box-shadow:0 3px 12px #0002;
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-bottom:15px
+}
+.toolbar button{
+ border:1px solid #bdd4df;
+ background:white;
+ padding:8px 12px;
+ border-radius:8px
+}
+.toolbar button:hover{background:#eaf5f8}
+#reader{user-select:text}
+mark.user-highlight{
+ background:#fff176;
+ padding:1px 2px;
+ border-radius:2px
+}
+.user-underline{
+ text-decoration:underline;
+ text-decoration-thickness:2px
+}
+footer{
+ background:#082b52;
+ color:white;
+ text-align:center;
+ padding:30px 15px
+}
+footer p{margin:5px}
+
+#loginScreen{
+ position:fixed;
+ inset:0;
+ z-index:5000;
+ background:linear-gradient(135deg,#082b52,#126b83);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px
+}
+.loginBox{
+ width:min(430px,100%);
+ background:white;
+ padding:30px;
+ border-radius:25px;
+ text-align:center;
+ box-shadow:0 15px 50px #0006
+}
+.loginLogo{
+ width:100px;
+ height:100px;
+ border-radius:25px;
+ object-fit:cover
+}
+.loginBox h1{color:#123b6d}
+.loginBox input{
+ width:100%;
+ padding:13px;
+ border:1px solid #cbdde5;
+ border-radius:10px;
+ margin:8px 0 15px
+}
+.primary{
+ width:100%;
+ padding:13px;
+ border:0;
+ border-radius:10px;
+ background:#126b83;
+ color:white;
+ font-weight:bold
+}
+.back{
+ border:0;
+ background:#e8f2f5;
+ color:#123b6d;
+ padding:10px 15px;
+ border-radius:10px;
+ margin-bottom:15px
+}
+.search{
+ width:100%;
+ padding:13px;
+ border:1px solid #bdd4df;
+ border-radius:12px;
+ margin-bottom:18px
+}
+.progress{
+ height:9px;
+ background:#dce9ee;
+ border-radius:10px;
+ overflow:hidden;
+ margin:10px 0
+}
+.progress div{
+ height:100%;
+ width:0;
+ background:#126b83
+}
+.small{font-size:13px;color:#607783}
+
+@media(max-width:650px){
+ .header{gap:8px}
+ .logo{width:55px;height:55px;border-radius:14px}
+ .title h1{font-size:23px}
+ .title p{font-size:12px}
+ .toolbar{top:111px}
+ .hero,.section{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================================================
+     LOGIN
+========================================================= -->
+<div id="loginScreen">
+ <div class="loginBox">
+  <img src="icons/logo.png" class="loginLogo" alt="ScienceSphere 8">
+  <h1>ScienceSphere 8</h1>
+  <p><b>Learn • Explore • Practice • Master</b></p>
+  <p>Class 8 Science Learning Space</p>
+  <input id="studentName" type="text" placeholder="Enter your name">
+  <button class="primary" onclick="enterApp()">Enter ScienceSphere 8</button>
+  <p class="small">Your name is stored only on this device.</p>
+ </div>
+</div>
+
+<header>
+ <div class="header">
+<img src="icons/logo.png" class="logo" alt="ScienceSphere 8 Logo">
+  <div class="title">
+   <h1>ScienceSphere 8</h1>
+   <p>Learn • Explore • Practice • Master</p>
+  </div>
+<img src="icons/logo.png" class="logo" alt="ScienceSphere 8 Logo">
+ </div>
+
+ <nav>
+  <button onclick="showHome()">Home</button>
+  <button onclick="showChapters()">Chapters</button>
+  <button onclick="showImportant()">Important Questions</button>
+  <button onclick="showMCQs()">MCQs</button>
+  <button onclick="logout()">Logout</button>
+ </nav>
+</header>
+
+<main class="container">
+
+<!-- =========================================================
+     HOME
+========================================================= -->
+<section id="homePage">
+ <div class="hero">
+  <h2>Welcome to <strong>ScienceSphere 8</strong></h2>
+  <p>
+   A complete Class 8 Science learning space containing detailed,
+   original explanations, important questions, answers and practice MCQs.
+  </p>
+  <p><b>Student:</b> <span id="welcomeName"></span></p>
+  <div class="progress"><div id="progressBar"></div></div>
+  <p class="small">Your chapter-reading progress is saved on this device.</p>
+ </div>
+
+ <input class="search" id="homeSearch" oninput="searchChapters()" placeholder="Search a chapter or topic...">
+
+ <div class="cards" id="chapterCards"></div>
+</section>
+
+<!-- =========================================================
+     CHAPTER PAGE
+========================================================= -->
+<section id="chapterPage" class="hidden">
+ <button class="back" onclick="showHome()">← Back to Home</button>
+
+ <div id="chapterContent"></div>
+</section>
+
+<!-- =========================================================
+     IMPORTANT QUESTIONS
+========================================================= -->
+<section id="importantPage" class="hidden">
+ <button class="back" onclick="showHome()">← Back to Home</button>
+ <div class="hero">
+  <h2>Important Questions with Answers</h2>
+  <p>Chapter-wise exam-oriented questions covering the major concepts.</p>
+ </div>
+ <div id="importantContent"></div>
+</section>
+
+<!-- =========================================================
+     MCQ PAGE
+========================================================= -->
+<section id="mcqPage" class="hidden">
+ <button class="back" onclick="showHome()">← Back to Home</button>
+ <div class="hero">
+  <h2>MCQ Practice Zone</h2>
+  <p>10 MCQs from every chapter. Answers are given only in the answer key after each chapter.</p>
+ </div>
+ <div id="mcqContent"></div>
+</section>
+
+</main>
+
+<footer>
+ <p><b>ScienceSphere 8</b></p>
+ <p>Learn • Explore • Practice • Master</p>
+ <p>Class 8 Science Learning Space</p>
+ <p><b>This app is created by MOHAMMAD ENAM.</b></p>
+</footer>
+
+<script>
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+function enterApp(){
+ const name=document.getElementById("studentName").value.trim();
+ if(!name){
+   alert("Please enter your name.");
+   return;
+ }
+ localStorage.setItem("scienceSphereStudent",name);
+ document.getElementById("loginScreen").style.display="none";
+ document.getElementById("welcomeName").textContent=name;
+}
+
+function logout(){
+ localStorage.removeItem("scienceSphereStudent");
+ location.reload();
+}
+
+function checkLogin(){
+ const name=localStorage.getItem("scienceSphereStudent");
+ if(name){
+   document.getElementById("loginScreen").style.display="none";
+   document.getElementById("welcomeName").textContent=name;
+ }
+}
+
+/* =========================================================
+   CHAPTER DATA
+   Original explanatory content based on the supplied
+   Class 8 topic structure.
+========================================================= */
+
+const chapters=[
+
+{
+id:1,
+title:"Exploring the Investigative World of Science",
+topics:[
+["Science","Science is a systematic way of understanding the natural world. It is based on observation, questioning, evidence, experimentation and logical reasoning. Science is not simply a collection of facts. It is a method of finding explanations that can be tested and improved when new evidence becomes available."],
+["Beyond Textbook","A textbook provides organised knowledge, but scientific learning becomes stronger when ideas are connected with observations from everyday life. Measuring shadows, observing changes in materials, comparing objects or recording weather are examples of ways students can investigate science outside the textbook."],
+["Science Through Exploration","Scientific exploration begins with curiosity. A learner observes something interesting, asks a question, proposes a possible explanation, decides how evidence can be collected, records observations and draws a conclusion. A fair investigation changes one factor at a time when possible."],
+["The Invisible World","Many things cannot be seen directly with our eyes. Microorganisms, cells, atoms, molecules, magnetic fields and some forms of radiation require suitable instruments or indirect evidence. The inability to see something does not mean that it does not exist; scientific evidence is used to study such phenomena."],
+["Health","Health involves physical, mental and social well-being. Maintaining health requires nutritious food, cleanliness, adequate rest, physical activity, safe water and protection from disease. Scientific understanding helps us identify causes of illness and methods of prevention."],
+["Magnetic and Heating Effects of Electricity","Electric current can produce several effects. A current-carrying wire can produce a magnetic effect, which is used in electromagnets and many electrical devices. Current can also produce heat, as seen in electric heaters, irons and other heating appliances."],
+["Force","A force is a push or a pull resulting from an interaction. It can change the motion of an object or change its shape. Force has magnitude and direction, so both how strong a force is and the direction in which it acts are important."],
+["Pressure","Pressure describes how force is distributed over an area. For the same force, a smaller area produces greater pressure, while a larger area produces smaller pressure. Liquids and gases also exert pressure."],
+["Matter and Its Properties","Matter occupies space and has mass. Common states of matter are solids, liquids and gases. Their properties can be explained by the arrangement, spacing and movement of their particles."],
+["The World of Light","Light enables us to see objects. Reflection occurs when light returns from a surface. Mirrors and lenses can change the direction of light and form images."],
+["The Sky","The Moon, Sun, planets and stars are visible in the sky. The apparent motion and changing appearance of celestial objects have helped humans develop systems for measuring time and creating calendars."],
+["How Nature Works","Living organisms interact with one another and with non-living components such as air, water, soil, temperature and sunlight. These interactions form ecosystems in which matter cycles and energy flows."],
+["Our Home","Earth has conditions that allow life to exist, including suitable temperatures, liquid water, an atmosphere and useful chemical substances. Life also depends on stable ecological relationships."],
+["Think Like a Scientist","A scientific thinker does not accept a claim merely because it sounds convincing. They ask for evidence, check measurements, consider alternative explanations, identify variables and communicate conclusions clearly."]
+],
+summary:"This chapter develops the scientific attitude. Observation, questioning, evidence, measurement and logical reasoning form the foundation of scientific investigation."
+},
+
+{
+id:2,
+title:"The Invisible Living World: Beyond Our Naked Eyes",
+topics:[
+["Discovery of Cell","The cell is the basic structural and functional unit of living organisms. The development of microscopes allowed scientists to observe structures that are too small to be seen with the unaided eye."],
+["Parts of a Cell","A typical cell has a cell membrane, cytoplasm and genetic material. Plant cells also possess a cell wall, chloroplasts and usually a large central vacuole. The nucleus in eukaryotic cells contains genetic material and helps control cellular activities."],
+["Comparison of Plant and Animal Cells","Plant cells generally have a cell wall, chloroplasts and a large vacuole. Animal cells lack a cell wall and chloroplasts and commonly have smaller vacuoles. Both possess a cell membrane, cytoplasm and genetic material."],
+["Organisms Show Variety in Cell Number","Some organisms consist of a single cell and are unicellular. Others contain many cells and are multicellular. In multicellular organisms, groups of specialised cells cooperate to perform different functions."],
+["Cell Shape and Cell Size","Cell shape and size are related to function. Nerve cells may have long extensions for transmitting signals, while red blood cells have a shape suited to transporting gases. Cells remain small enough for efficient exchange of materials."],
+["Cells, Tissues, Organs, Organ Systems, Organism","A tissue is a group of similar cells performing a particular function. Different tissues combine to form organs. Organs work together in organ systems, and organ systems together form a multicellular organism."],
+["Microorganisms","Microorganisms are living organisms or biological entities too small to be seen clearly with the unaided eye. Major groups discussed at this level include bacteria, viruses, protozoa, algae and fungi."],
+["Where Do Microorganisms Live?","Microorganisms occur in soil, water, air, food, plants, animals and many extreme environments. Some live harmlessly with other organisms, while others cause disease."],
+["Major Groups of Microorganisms","Bacteria are microscopic single-celled organisms. Protozoa are generally unicellular organisms with animal-like characteristics. Algae can perform photosynthesis. Fungi include microscopic forms such as yeast and mould. Viruses are acellular infectious entities that multiply only inside suitable host cells."],
+["Bacteria","Bacteria are extremely diverse. Some are useful in food production and decomposition, while some cause diseases. Their rapid reproduction under favourable conditions makes hygiene and food preservation important."],
+["Viruses","Viruses contain genetic material surrounded by a protective structure and depend on host cells for multiplication. They are responsible for many infectious diseases."],
+["Protozoa","Protozoa are generally unicellular organisms. Some are free-living while others are parasitic. Certain protozoa can cause human diseases."],
+["Algae","Algae range from microscopic forms to larger aquatic organisms. Many algae photosynthesise and contribute oxygen and organic matter to aquatic ecosystems."],
+["Fungi","Fungi include yeasts, moulds and mushrooms. Many obtain food by absorbing nutrients from organic material. Some fungi are useful in food production, while others cause infections or spoil food."],
+["Microorganisms and Us","Microorganisms are not always harmful. They help in decomposition, food production, nutrient cycling and some industrial processes. However, disease-causing microorganisms require prevention and control."],
+["Microalgae","Microalgae are tiny photosynthetic organisms, often found in aquatic environments. They contribute to aquatic food webs and can produce oxygen and organic matter."]
+],
+summary:"Cells explain the organisation of living organisms, while microorganisms reveal an enormous living world that requires microscopes or other scientific methods to study."
+},
+
+{
+id:3,
+title:"Health: The Ultimate Treasure",
+topics:[
+["Health","Health is a condition of physical, mental and social well-being rather than simply the absence of disease. Healthy habits reduce risks and help the body function effectively."],
+["How to Stay Healthy","Balanced nutrition, clean water, sanitation, personal hygiene, regular physical activity, sufficient sleep and emotional well-being support health. Preventive care is generally safer than waiting for illness to become severe."],
+["How Do We Know That We Are Unwell?","Changes such as fever, pain, unusual tiredness, swelling, cough, vomiting or changes in normal body functions can indicate illness. Symptoms are clues, but identifying a disease often requires examination or tests."],
+["Disease: Cause and Types","Diseases can result from infectious agents, nutritional deficiencies, environmental conditions, genetic factors or other causes. Diseases may broadly be communicable or non-communicable."],
+["Communicable Diseases","Communicable diseases are illnesses that can spread from an infected person, animal or source to another person. Examples include some bacterial, viral, protozoan and fungal diseases."],
+["Transmission of Communicable Diseases","Disease-causing agents may spread through air, contaminated food or water, direct contact, body fluids, vectors or contaminated objects, depending on the disease."],
+["Diseases Through Air, Food and Water","Respiratory infections can spread through droplets or aerosols. Contaminated food and water can transmit intestinal infections. Safe water, sanitation, hygiene and proper food handling reduce transmission."],
+["Insects","Some insects act as vectors by carrying disease-causing organisms between hosts. Controlling breeding sites, preventing bites and maintaining environmental cleanliness can reduce vector-borne disease."],
+["Non-communicable Diseases","Non-communicable diseases do not spread directly from person to person. They may be associated with genetics, lifestyle, nutrition, environment or other factors."],
+["Prevention and Control of Diseases","Prevention includes hygiene, vaccination where appropriate, safe water, sanitation, balanced nutrition, exercise, avoiding exposure to infectious sources and seeking timely medical advice."],
+["How to Treat Disease","Treatment depends on the cause and type of disease. A bacterial infection may require an appropriate antibiotic when prescribed, while viral illnesses generally require supportive care or specific antiviral treatment when available."],
+["Antibiotic Resistance","When bacteria become resistant to antibiotics, medicines that previously worked may become less effective. Incorrect or unnecessary antibiotic use can contribute to resistance. Antibiotics should be used only as directed by a qualified healthcare professional."]
+],
+summary:"Health is supported by prevention, hygiene, nutrition, sanitation, physical activity and timely medical care. Communicable and non-communicable diseases have different causes and control measures."
+},
+
+{
+id:4,
+title:"Electricity: Magnetic and Heating Effect",
+topics:[
+["Electricity","Electric current is the movement of electric charge through a conducting path. A complete circuit is required for continuous current in an ordinary circuit."],
+["Effects of Electric Current","Electric current can produce heating, magnetic and, in suitable systems, chemical effects. The effect used depends on the device and circuit conditions."],
+["Magnetic Effect of Electric Current","A current-carrying conductor produces a magnetic field around it. This principle is used in electromagnets, motors, relays and other devices."],
+["Electromagnets","An electromagnet is produced when current flows through a coil, especially when the coil is wound around a suitable magnetic core. Its magnetic effect can be controlled by switching the current."],
+["Heating Effect of Electric Current","Electrical energy can be converted into heat when current passes through resistance. Heating appliances use this effect deliberately."],
+["How Do Batteries Generate Electricity?","A cell converts chemical energy into electrical energy through chemical reactions. A battery is a combination of cells connected in a suitable arrangement."],
+["Voltaic Cell","A voltaic cell is an electrochemical cell that generates electrical energy from chemical reactions between suitable materials."],
+["Dry Cell","A dry cell is a commonly used portable electrochemical cell. Its electrolyte is contained in a paste or relatively non-liquid form, making the cell convenient for portable devices."],
+["Rechargeable Battery","Rechargeable batteries can be electrically restored after discharge because their internal chemical processes can be reversed to a significant extent. They are used in many modern devices."]
+],
+summary:"Electric current can produce heating and magnetic effects. Cells and batteries convert chemical energy into electrical energy, while electrical devices convert electrical energy into useful forms."
+},
+
+{
+id:5,
+title:"Exploring Forces",
+topics:[
+["Force — A Push or a Pull","A force is a push or pull arising from interaction. Opening a door, pulling a bag and pushing a trolley involve forces."],
+["Force is Due to an Interaction","A force does not arise in isolation. It occurs when objects interact, such as a hand pushing a box or Earth attracting an object."],
+["Force Has Magnitude as Well as Direction","Force is a vector quantity because both magnitude and direction matter. Two equal forces acting in different directions can produce different effects."],
+["Effects of Force","Force can start or stop motion, change speed or direction, or change the shape of an object."],
+["Types of Forces","Forces can be classified as contact and non-contact forces. Contact forces require physical contact; non-contact forces can act without direct contact."],
+["Contact Forces","Muscular force and frictional force are common contact forces. They arise through physical interaction between objects."],
+["Muscular Force","Muscular force is produced by the muscles of humans or animals. It is involved in lifting, pushing, pulling and moving objects."],
+["Frictional Force","Friction opposes relative motion or the tendency of motion between surfaces in contact. It is useful for walking and braking but can also cause wear and energy loss."],
+["Cause of Friction","Friction is related to interactions between surfaces at their microscopic irregularities and other surface interactions."],
+["Friction is a Necessary Evil","Friction is necessary for many activities but can also be undesirable. Lubrication, polishing and suitable materials can reduce unwanted friction."],
+["Non-contact Forces","Magnetic, electrostatic and gravitational forces can act without direct physical contact."],
+["Magnetic Force","Magnets exert attractive or repulsive forces on other magnets and magnetic materials. The strength and direction depend on the arrangement of the magnetic objects."],
+["Electrostatic Force","Charged objects exert forces on one another. Like charges repel and unlike charges attract."],
+["Gravitational Force","Every mass attracts other masses. Earth's gravitational attraction gives objects weight and tends to pull them toward Earth."],
+["Weight and Its Measurement","Weight is the gravitational force acting on an object. It can be measured using a spring balance. Near Earth's surface, weight is related to mass and gravitational acceleration."],
+["Difference Between Mass and Weight","Mass is the amount of matter and is measured in kilograms. Weight is a force and is measured in newtons. Mass remains essentially the same when location changes, while weight can change with gravitational field strength."],
+["Floating and Sinking","Whether an object floats or sinks depends on its density relative to the fluid and on the balance between gravitational force and buoyant force. An object can float when the upward buoyant force balances its weight."]
+],
+summary:"Forces arise from interactions. They may act through contact or at a distance and can change motion or shape."
+},
+
+{
+id:6,
+title:"Pressure, Winds, Storms and Cyclones",
+topics:[
+["Pressure","Pressure is force acting per unit area. For a given force, decreasing the area increases pressure."],
+["Explanations of Everyday Observations on the Basis of Pressure","Sharp objects have small contact areas and therefore can exert high pressure. Broad surfaces distribute force over larger areas and reduce pressure."],
+["Pressure Exerted by Liquids","A liquid exerts pressure on the walls and bottom of its container. Liquid pressure generally increases with depth."],
+["Pressure Exerted by Air","Air has mass and exerts pressure. The pressure of air can produce observable effects when pressure differs between regions."],
+["Atmospheric Pressure","The pressure exerted by the atmosphere is called atmospheric pressure. It exists because air has weight and is influenced by gravity."],
+["Our Body and Atmospheric Pressure","Our bodies experience atmospheric pressure, but pressure inside the body and forces from tissues and fluids balance it sufficiently under normal conditions."],
+["How Wind Is Produced","Unequal heating of Earth's surface produces differences in air temperature and pressure. Air moves from regions of relatively higher pressure toward regions of relatively lower pressure, producing wind."],
+["High-Speed Winds and Reduced Air Pressure","Fast-moving air can be associated with reduced pressure in certain situations. Pressure differences can produce strong forces on structures."],
+["Storms","Storms involve strong winds and atmospheric disturbances. They may be accompanied by heavy rain, lightning or other hazardous conditions."],
+["Lightning and Thunderstorms","Lightning is a large electrical discharge in the atmosphere. Thunder is the sound produced by rapid heating and expansion of air around the lightning channel."],
+["Cyclone","A cyclone is a large rotating weather system associated with low pressure and strong winds. Tropical cyclones can develop over warm ocean waters under suitable atmospheric conditions."],
+["How a Cyclone Is Formed","Warm ocean water supplies energy and moisture. Rising warm moist air lowers surface pressure and can support further inflow of air. Rotation is influenced by Earth's rotation."],
+["Destruction Caused by Cyclones","Cyclones can cause strong winds, heavy rainfall, flooding and coastal storm surges. Damage depends on intensity, location, preparedness and infrastructure."],
+["Protection During Cyclones","Follow official warnings, move to safer locations when instructed, stay away from floodwater and damaged electrical systems, and keep emergency supplies available."]
+],
+summary:"Pressure explains many everyday effects. Differences in atmospheric pressure help produce winds and storms, while tropical cyclones develop through complex interactions between warm oceans and the atmosphere."
+},
+
+{
+id:7,
+title:"Particulate Nature of Matter",
+topics:[
+["Matter","Matter is anything that has mass and occupies space. Matter is made of extremely small particles."],
+["Composition of Matter","Particles of matter are in continuous motion and have spaces between them. Their arrangement and movement help explain the properties of solids, liquids and gases."],
+["States of Matter","The common states are solid, liquid and gas. They differ in particle spacing, arrangement and freedom of movement."],
+["Solid","Solids have a definite shape and definite volume. Their particles are closely packed and mainly vibrate around fixed positions."],
+["Liquid","Liquids have a definite volume but take the shape of their container. Their particles can move past one another more freely than particles in solids."],
+["Gas","Gases have neither a fixed shape nor a fixed volume. Their particles are relatively far apart and move freely."],
+["Interparticle Space","There are spaces between particles of matter. The size of these spaces differs between states."],
+["Movement of Particles","Particles are continuously moving. Heating generally increases particle motion, while cooling generally decreases it."]
+],
+summary:"The particle model explains the properties of matter by considering tiny particles, the spaces between them and their continuous motion."
+},
+
+{
+id:8,
+title:"Nature of Matter: Elements, Compounds and Mixtures",
+topics:[
+["Mixtures","A mixture contains two or more substances physically combined. The components retain their individual identities and can often be separated by physical methods."],
+["Is Air a Mixture?","Air is a mixture of gases, mainly nitrogen and oxygen, along with smaller quantities of other gases and variable water vapour. Its composition can vary."],
+["Types of Mixtures","Mixtures may be homogeneous when their composition appears uniform, or heterogeneous when different components can be distinguished."],
+["Pure Substances","A pure substance has a fixed composition and characteristic properties. Elements and compounds are examples of pure substances."],
+["Types of Pure Substances","Elements contain one type of chemical element, while compounds contain elements chemically combined in fixed proportions."],
+["Differences Between Mixtures and Compounds","Components of a mixture are not chemically combined and can often be separated physically. A compound has chemically combined elements in a definite ratio and generally has properties different from its constituent elements."],
+["Use of Elements, Compounds and Mixtures","Elements, compounds and mixtures have different applications. Metals, water, air, alloys, salts and many household materials illustrate their importance."],
+["Minerals","Minerals are naturally occurring substances with characteristic compositions and structures. Rocks may contain one or more minerals."],
+["Importance of Minerals","Minerals provide useful materials for construction, industry, agriculture, technology and many biological processes."]
+],
+summary:"Elements and compounds are pure substances, while mixtures contain substances physically combined. Their composition and properties determine their uses."
+},
+
+{
+id:9,
+title:"The Amazing World of Solutes, Solvents and Solutions",
+topics:[
+["Solute, Solvent and Solution","A solute is the substance that dissolves, while the solvent is the substance that dissolves the solute. The resulting homogeneous mixture is called a solution."],
+["Types of Solution","Solutions may contain solids, liquids or gases as solutes and solvents. Examples include salt solution, sugar solution and gases mixed in air."],
+["Solubility","Solubility is the ability of a substance to dissolve in a particular solvent under specified conditions. Temperature and pressure can affect solubility depending on the substances involved."],
+["Why Do Objects Float or Sink in Water?","An object experiences an upward buoyant force when immersed in water. Floating or sinking depends on the relationship between the object's density, displaced water and its weight."],
+["Density","Density is mass per unit volume. It helps compare how much matter is packed into a given volume."],
+["Factors Affecting Density","Density depends on mass and volume. Temperature can also affect density because heating or cooling may change volume."],
+["Relative Density","Relative density compares the density of a substance with the density of a reference substance, commonly water for liquids and solids."],
+["Determining Density of a Substance","Density can be calculated by measuring mass and volume and dividing mass by volume."],
+["Mass","Mass is the quantity of matter in an object and is measured using a balance. Its SI unit is kilogram."],
+["Volume","Volume is the amount of space occupied by an object. Liquids can be measured using suitable graduated instruments."],
+["Measurement of Volume of Solids","For regular solids, volume can be calculated from dimensions. For irregular solids, displacement of water can be used when appropriate."]
+],
+summary:"Solutions involve solutes and solvents, while density relates mass to volume and helps explain floating and sinking."
+},
+
+{
+id:10,
+title:"Light: Mirrors and Lenses",
+topics:[
+["What Makes Things Visible?","We see an object when light from the object reaches our eyes. Luminous objects emit light, while non-luminous objects are seen because they reflect light."],
+["Spherical Mirrors","A spherical mirror is a part of a spherical reflecting surface. It may have a reflecting surface curved inward or outward."],
+["Why Are Mirrors Called Spherical Mirrors?","Their reflecting surfaces form parts of a sphere. Their curvature determines how they reflect light."],
+["Concave and Convex Mirrors","A concave mirror has its reflecting surface curved inward, while a convex mirror has its reflecting surface curved outward."],
+["Images Formed by Spherical Mirrors","Mirrors can form real or virtual images depending on object position and mirror type. Image size, orientation and position also depend on the arrangement."],
+["Uses of Concave Mirrors","Concave mirrors can produce magnified images for suitable object positions and can converge parallel rays. They are used in applications such as shaving mirrors, reflecting telescopes and some headlights."],
+["Uses of Convex Mirrors","Convex mirrors provide a wide field of view and generally form virtual, upright and diminished images. They are useful as rear-view or security mirrors."],
+["Reflection of Light","Reflection is the return of light into the same medium after striking a surface."],
+["Laws of Reflection","The angle of incidence equals the angle of reflection, and the incident ray, reflected ray and normal at the point of incidence lie in the same plane."],
+["Spherical Lenses","A spherical lens has at least one surface that is part of a sphere. Lenses refract light."],
+["Image Formed by Lenses","Depending on lens type and object position, lenses can form real or virtual images of different sizes."],
+["Convex Lens is a Converging Lens","A convex lens is thicker near the middle and tends to converge parallel rays of light."],
+["Concave Lens is a Diverging Lens","A concave lens is thinner at the centre and tends to diverge parallel rays."],
+["Magnifying Glass","A magnifying glass uses a convex lens to produce an enlarged virtual image when the object is placed appropriately."],
+["Uses of Convex Lens","Convex lenses are used in cameras, magnifying glasses, microscopes, spectacles for some vision conditions and optical instruments."],
+["Uses of Concave Lens","Concave lenses are used in spectacles for correcting myopia and in various optical systems."]
+],
+summary:"Light travels in straight lines in a uniform medium and can be reflected or refracted. Mirrors reflect light, while lenses refract it and can form images."
+},
+
+{
+id:11,
+title:"Keeping Time with the Skies",
+topics:[
+["Moon","The Moon is Earth's natural satellite. It does not produce its own visible light; we see sunlight reflected from its surface."],
+["Phases of Moon","The changing visible shapes of the Moon are called phases. They occur because we see different portions of the Moon's sunlit half as the Moon orbits Earth."],
+["Locating the Moon","The Moon's apparent position changes during the day and night. Its position can be observed relative to landmarks or celestial reference points."],
+["Units to Measure Time","Common units include seconds, minutes, hours, days, months and years. These units are related to regular astronomical cycles."],
+["Calendars","Calendars organise days into weeks, months and years so that people can plan activities and record dates."],
+["Lunar Calendar","A lunar calendar is based mainly on cycles of the Moon. A lunar month is related to the repeating sequence of lunar phases."],
+["Solar Calendar","A solar calendar is based primarily on Earth's cycle around the Sun and the length of the year."],
+["Luni-Solar Calendar","A luni-solar calendar combines lunar months with adjustment methods to keep the calendar aligned with the solar year."],
+["Indian National Calendar","India has an official national calendar based on the Saka Era. It is used alongside the Gregorian calendar for official purposes."],
+["Festivals Linked to Astronomical Events","Some festivals are linked to lunar phases, seasons, solstices, equinoxes or other astronomical cycles. Different traditions use different calendar systems."],
+["Artificial Satellites","Artificial satellites are human-made objects placed in orbit. They are used for communication, navigation, weather observation, Earth studies, scientific research and other purposes."]
+],
+summary:"Astronomical cycles have helped humans measure time and construct calendars. The Moon's phases and Earth's motion provide important natural timekeeping references."
+},
+
+{
+id:12,
+title:"How Nature Works in Harmony",
+topics:[
+["Habitat","A habitat is the natural place or environment where an organism lives and obtains resources required for survival."],
+["Types of Habitat","Habitats may be terrestrial, such as forests and deserts, or aquatic, such as ponds, rivers, lakes and oceans."],
+["Components of a Habitat","A habitat contains abiotic components such as water, air, temperature, light and soil, and biotic components such as plants, animals and microorganisms."],
+["Population and Community","A population consists of organisms of the same species living in a particular area. A community contains populations of different species living and interacting in an area."],
+["Role of Organism in a Community","Organisms occupy different roles. Producers make organic food, consumers obtain food from other organisms and decomposers break down dead material."],
+["Abiotic and Biotic Interactions","Organisms interact with non-living factors and with other organisms. These interactions influence survival, growth and reproduction."],
+["Types of Biotic Interactions","Interactions include competition, predation, mutualism, parasitism and other relationships. Their effects can differ for the organisms involved."],
+["Ecosystem","An ecosystem includes living organisms and the physical environment together with their interactions."],
+["Food Chain and Food Web","A food chain shows a sequence of feeding relationships. A food web connects several food chains and better represents the complexity of natural ecosystems."],
+["Trophic Level","Each step in a food chain is called a trophic level. Producers occupy the first trophic level, followed by consumers at successive levels."],
+["Ecosystem Destruction","Habitat loss, pollution, overexploitation and major environmental changes can damage ecosystems and reduce biodiversity."],
+["Benefits of an Ecosystem","Ecosystems provide food, oxygen production, nutrient cycling, water regulation, soil formation, pollination and many other services."],
+["Threats to an Ecosystem","Major threats include habitat destruction, pollution, invasive species, overuse of resources and climate-related environmental changes."]
+],
+summary:"Nature functions through interconnected relationships between organisms and their physical environment. Ecosystems depend on balance, biodiversity and responsible resource use."
+},
+
+{
+id:13,
+title:"Our Home: Earth, A Unique Life Sustaining Planet",
+topics:[
+["What Makes Earth So Unique?","Earth has liquid water, a suitable atmosphere, a temperature range that supports life, essential chemical elements and a protective environment. Its conditions allow diverse life forms to survive."],
+["Planets of Solar System","The Solar System contains the Sun and objects that orbit it, including eight planets. The planets differ in size, composition, atmosphere, temperature and distance from the Sun."],
+["Why Life Exists on Earth","Earth has a combination of suitable temperature, liquid water, atmosphere and chemical conditions that support known forms of life."],
+["How Life Sustains on Earth","Life depends on continuous interactions among sunlight, water, air, soil, organisms and nutrient cycles. Producers capture solar energy and ecosystems transfer energy through feeding relationships."],
+["What Keeps Life from Disappearing","Life is supported by reproduction, genetic variation, adaptation, ecological interactions and continuous cycling of essential materials. Environmental stability is also important."],
+["Asexual Reproduction","Asexual reproduction involves a single parent and does not require fusion of gametes. Offspring are generally genetically very similar to the parent, apart from changes such as mutations."],
+["Sexual Reproduction","Sexual reproduction involves genetic contributions from reproductive cells, usually from two parents in organisms that reproduce sexually. It produces genetic variation in offspring."],
+["Threats to Life on Earth","Pollution, habitat destruction, biodiversity loss, unsustainable resource use and large environmental changes can threaten organisms and ecosystems. Conservation helps protect life-supporting systems."]
+],
+summary:"Earth supports life because several physical, chemical and biological conditions work together. Protecting ecosystems and biodiversity is essential for the continuation of life."
+}
+
+];
+
+/* =========================================================
+   IMPORTANT QUESTIONS
+========================================================= */
+
+const importantQuestions={
+
+1:[
+["What is science?","Science is a systematic method of understanding the natural world using observation, evidence, experimentation and logical reasoning."],
+["What is a scientific investigation?","It is a planned process in which a question is studied by collecting evidence through observations, measurements or experiments and then drawing a conclusion."],
+["Why is evidence important in science?","Evidence allows an explanation or claim to be checked against observations. It helps distinguish a testable scientific explanation from an unsupported opinion."],
+["Differentiate force and pressure.","Force is a push or pull caused by an interaction. Pressure describes force distributed over an area and is equal to force per unit area."],
+["Why should a scientist record observations carefully?","Careful records make results easier to compare, verify and communicate. They also reduce the chance of relying only on memory."]
+],
+
+2:[
+["What is a cell?","A cell is the basic structural and functional unit of living organisms."],
+["Give two differences between plant and animal cells.","Plant cells generally have a cell wall and chloroplasts, while animal cells do not. Plant cells also commonly have a large central vacuole."],
+["What are tissues?","Tissues are groups of similar cells that work together to perform a particular function."],
+["Name major groups of microorganisms studied in this chapter.","Bacteria, viruses, protozoa, algae and fungi are major groups discussed at this level."],
+["Are all microorganisms harmful?","No. Many microorganisms are useful in decomposition, food production, nutrient cycling and other processes, although some cause disease."]
+],
+
+3:[
+["What is health?","Health is a state of physical, mental and social well-being, not merely the absence of disease."],
+["Differentiate communicable and non-communicable diseases.","Communicable diseases can spread between people or through other infectious sources. Non-communicable diseases do not spread directly from person to person."],
+["How can diseases transmitted through contaminated water be prevented?","Using safe drinking water, sanitation, proper sewage disposal, hand hygiene and safe food handling reduces the risk."],
+["What is the role of vaccination?","Vaccination prepares the immune system to recognise particular infectious agents and can reduce the risk or severity of certain diseases."],
+["Why is antibiotic resistance a concern?","Resistant bacteria may not respond to medicines that previously controlled them, making infections harder to treat."]
+],
+
+4:[
+["What are two important effects of electric current?","Two important effects are the heating effect and magnetic effect of electric current."],
+["What is an electromagnet?","An electromagnet is a temporary magnet produced by passing electric current through a coil, usually around a suitable magnetic core."],
+["How does a dry cell provide electrical energy?","Chemical reactions inside the cell convert chemical energy into electrical energy and create a potential difference."],
+["Why are heating appliances designed with resistance?","Electrical resistance allows electrical energy to be converted into heat when current flows through the appliance."],
+["What is a rechargeable battery?","It is a battery whose chemical processes can be substantially reversed by supplying electrical energy, allowing repeated use."]
+],
+
+5:[
+["What is force?","Force is a push or pull produced by an interaction between objects."],
+["State two effects of force.","A force can change an object's motion or direction and can also change its shape."],
+["Differentiate contact and non-contact forces.","Contact forces act when objects are physically touching. Non-contact forces act without direct physical contact."],
+["Why is friction useful?","Friction provides grip for walking, allows vehicles to move and stop safely, and helps objects remain in place."],
+["Differentiate mass and weight.","Mass is the amount of matter and is measured in kilograms. Weight is gravitational force and is measured in newtons."]
+],
+
+6:[
+["What is pressure?","Pressure is force acting per unit area."],
+["Why does a sharp knife cut more effectively than a blunt knife?","For a similar applied force, the sharp edge has a smaller contact area, producing greater pressure."],
+["Why does liquid pressure increase with depth?","The deeper point has a greater column of liquid above it, producing greater pressure."],
+["What is atmospheric pressure?","It is the pressure exerted by the atmosphere due largely to the weight of air under gravity."],
+["How can people protect themselves during a cyclone?","They should follow official warnings, move to safe shelters when advised, avoid floodwater and damaged electrical systems, and keep emergency supplies ready."]
+],
+
+7:[
+["What is matter?","Matter is anything that has mass and occupies space."],
+["What does the particle model say about matter?","Matter is made of tiny particles that have spaces between them and are continuously moving."],
+["Why does a solid have a fixed shape?","Its particles are closely packed and held in positions around which they mainly vibrate."],
+["Why can a liquid flow?","Liquid particles are close together but can move past one another."],
+["Why can gases be compressed?","Gas particles are relatively far apart, so their spaces can be reduced when pressure is applied."]
+],
+
+8:[
+["What is a mixture?","A mixture contains two or more substances physically combined, with each component generally retaining its own properties."],
+["Why is air considered a mixture?","Air contains several gases in variable proportions rather than one chemically fixed substance."],
+["What is a pure substance?","A pure substance has a definite composition and characteristic properties."],
+["Give one difference between a mixture and a compound.","Mixture components are physically combined and often separable by physical methods, whereas a compound contains elements chemically combined in fixed proportions."],
+["Why are minerals important?","Minerals provide raw materials and nutrients needed for construction, industry, technology and biological processes."]
+],
+
+9:[
+["What is a solution?","A solution is a homogeneous mixture in which a solute is dissolved in a solvent."],
+["What is solubility?","Solubility is the ability of a substance to dissolve in a particular solvent under specified conditions."],
+["Define density.","Density is mass per unit volume."],
+["Write the formula for density.","Density = Mass ÷ Volume."],
+["How can the volume of an irregular solid be found?","Its volume can often be found by measuring the volume of water displaced when the object is completely immersed, provided the method is suitable."]
+],
+
+10:[
+["What makes an object visible?","Light from a luminous object or light reflected from a non-luminous object must reach the eye."],
+["Differentiate concave and convex mirrors.","A concave mirror curves inward on the reflecting side, while a convex mirror curves outward."],
+["State the laws of reflection.","The angle of incidence equals the angle of reflection, and the incident ray, reflected ray and normal lie in the same plane."],
+["Why is a convex mirror used as a rear-view mirror?","It gives an upright, diminished image and provides a relatively wide field of view."],
+["Why is a convex lens called a converging lens?","It bends parallel rays toward one another so that they tend to meet at a point on the other side."]
+],
+
+11:[
+["Why does the Moon show phases?","As the Moon orbits Earth, the visible portion of its sunlit half changes, producing different phases."],
+["What is a lunar calendar?","It is a calendar based mainly on the cycles of the Moon."],
+["What is a solar calendar?","It is a calendar based primarily on Earth's revolution around the Sun and the solar year."],
+["What is a luni-solar calendar?","It combines lunar months with adjustments so that the calendar remains broadly aligned with the solar year."],
+["What are artificial satellites used for?","They are used for communication, navigation, weather observation, Earth studies, scientific research and other applications."]
+],
+
+12:[
+["What is a habitat?","A habitat is the natural environment in which an organism lives and obtains resources required for survival."],
+["Differentiate population and community.","A population consists of organisms of one species in an area. A community consists of populations of different species living and interacting in an area."],
+["What is an ecosystem?","An ecosystem consists of living organisms, non-living environmental components and their interactions."],
+["What is a food web?","A food web is a network of interconnected food chains that represents several feeding relationships in an ecosystem."],
+["Name some threats to ecosystems.","Habitat destruction, pollution, overexploitation, invasive species and major environmental changes can threaten ecosystems."]
+],
+
+13:[
+["Why is Earth suitable for life?","Earth has suitable temperatures, liquid water, an atmosphere and essential chemical and environmental conditions that support known life."],
+["Name the eight planets in order from the Sun.","Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune."],
+["What is asexual reproduction?","It is reproduction involving a single parent without fusion of reproductive cells."],
+["What is sexual reproduction?","It involves reproductive cells and their genetic contribution to offspring, producing genetic variation."],
+["How can human activities threaten life on Earth?","Pollution, habitat destruction, biodiversity loss, unsustainable resource use and major environmental changes can damage life-supporting systems."]
+]
+
+};
+
+/* =========================================================
+   MCQS
+   10 per chapter
+========================================================= */
+
+const mcqs={
+
+1:[
+["Science mainly depends on:","Guessing without evidence","Observation and evidence","Rumours","Tradition only","B"],
+["A scientific question should ideally be:","Untestable","Testable","Secret","Based only on opinion","B"],
+["A force is a:","Push or pull","Colour","Temperature","Volume","A"],
+["Pressure depends on force and:","Area","Colour","Mass only","Time only","A"],
+["The study of very small structures often requires:","Microscope","Compass","Thermometer only","Spring balance","A"],
+["Light allows us to:","See when it reaches our eyes","Increase mass","Create gravity","Stop time","A"],
+["Which is a non-contact force?","Muscular force","Friction","Gravitational force","Push by hand","C"],
+["Matter has:","Mass and occupies space","Only colour","Only shape","No particles","A"],
+["A scientific conclusion should be based on:","Evidence","Rumour","Preference","Guess alone","A"],
+["A good scientist should:","Ignore measurements","Check evidence","Avoid questions","Change results","B"]
+],
+
+2:[
+["The basic unit of life is the:","Organ","Cell","Tissue","Organ system","B"],
+["Plant cells generally possess:","Cell wall","No membrane","No cytoplasm","No genetic material","A"],
+["Chloroplasts are associated mainly with:","Photosynthesis","Digestion","Hearing","Blood clotting","A"],
+["A group of similar cells performing a function is a:","Tissue","Planet","Mixture","Mineral","A"],
+["An organism made of one cell is:","Multicellular","Unicellular","A tissue","An organ","B"],
+["Which is a group of microorganisms?","Bacteria","Rocks","Planets","Metals","A"],
+["Viruses multiply using:","Suitable host cells","Rocks","Sunlight alone","Soil only","A"],
+["Yeast belongs to:","Fungi","Algae","Protozoa","Mammals","A"],
+["Many algae can perform:","Photosynthesis","Digestion by teeth","Flying","Magnetism","A"],
+["Microorganisms are found:","Only in laboratories","In many environments","Only in oceans","Only in deserts","B"]
+],
+
+3:[
+["Health includes physical, mental and:","Social well-being","Magnetic well-being","Electrical force","Pressure","A"],
+["A disease that spreads between individuals is generally:","Communicable","Non-communicable","Mechanical","Chemical","A"],
+["Safe drinking water helps prevent:","Water-borne diseases","Broken bones","Gravity","Reflection","A"],
+["A mosquito can act as a:","Vector","Lens","Solvent","Mirror","A"],
+["Vaccination is mainly a:","Preventive measure","Type of friction","Heating effect","Mixture","A"],
+["Antibiotics are primarily used against:","Bacterial infections when appropriate","All viruses","All diseases","Broken bones","A"],
+["Antibiotic resistance occurs when:","Bacteria become less susceptible to antibiotics","Water freezes","Air disappears","Cells become larger","A"],
+["Good hygiene can help reduce:","Infection risk","Gravity","Mass","Light speed","A"],
+["A non-communicable disease:","Does not spread directly as an infection","Always spreads by air","Must be caused by bacteria","Is always temporary","A"],
+["Treatment should depend on:","Cause and type of illness","Colour of medicine only","Weather only","Guesswork","A"]
+],
+
+4:[
+["Electric current can produce a:","Magnetic effect","Only sound","Only light","Only smell","A"],
+["An electromagnet requires:","Electric current through a coil","No electricity","Only water","A mirror","A"],
+["The heating effect converts electrical energy mainly into:","Heat","Mass","Gravity","Sound only","A"],
+["A cell converts chemical energy into:","Electrical energy","Mass","Soil","Light only","A"],
+["A battery is generally:","A combination of cells","A single magnet","A lens","A resistor only","A"],
+["A dry cell is useful because it is:","Portable","A liquid river","A solar system","A mirror","A"],
+["Rechargeable batteries can be:","Reused after suitable recharging","Used only once","Used without chemicals","Used without energy","A"],
+["A current-carrying wire produces a:","Magnetic field","Gravitational vacuum","Lens","Calendar","A"],
+["Electric heaters mainly use the:","Heating effect","Magnetic effect only","Lunar effect","Pressure effect","A"],
+["Chemical energy in a cell is transformed into:","Electrical energy","Density","Pressure only","Mass only","A"]
+],
+
+5:[
+["A force is caused by:","Interaction","Colour","Temperature alone","Time","A"],
+["Force can change an object's:","Motion","Chemical symbol only","Age","Planet","A"],
+["Muscular force is a:","Contact force","Non-contact force","Nuclear force","Light ray","A"],
+["Friction generally:","Opposes relative motion","Creates mass","Removes gravity","Produces planets","A"],
+["Magnetic force is:","Non-contact","Always contact","A type of mass","A unit","A"],
+["Electrostatic force acts between:","Charged objects","Only liquids","Only plants","Calendars","A"],
+["Weight is a:","Force","Mass","Volume","Density","A"],
+["The SI unit of weight is:","Newton","Kilogram","Metre","Litre","A"],
+["Mass is commonly measured in:","Kilograms","Newtons","Litres","Seconds","A"],
+["An object floats when the upward buoyant force can:","Balance its weight","Become zero always","Remove mass","Stop water","A"]
+],
+
+6:[
+["Pressure is force per unit:","Area","Mass","Volume only","Time","A"],
+["A sharp needle produces high pressure because its tip has:","Small area","Large area","No force","No mass","A"],
+["Liquid pressure generally increases with:","Depth","Colour","Shape only","Temperature only","A"],
+["Atmospheric pressure is pressure exerted by:","Air","Water only","Soil only","Light","A"],
+["Wind is produced partly because of differences in:","Air pressure","Colour","Mass of planets","Moon phases only","A"],
+["Lightning is a large:","Electrical discharge","Water wave","Magnetic compass","Reflection","A"],
+["Thunder is mainly:","Sound produced by rapid air heating and expansion","A type of light","A chemical element","A liquid","A"],
+["Cyclones are associated with large:","Rotating weather systems","Mirrors","Cells","Minerals","A"],
+["During a cyclone, people should:","Follow official warnings","Stand near damaged wires","Enter floodwater","Ignore alerts","A"],
+["Fast-moving air can be associated with:","Pressure differences","No pressure","No atmosphere","No force","A"]
+],
+
+7:[
+["Matter has:","Mass and occupies space","Only colour","Only temperature","No particles","A"],
+["Particles of matter are:","In continuous motion","Always stationary","Visible individually","Only in gases","A"],
+["Particles are most closely packed in:","Solids","Gases","Vacuum","Smoke only","A"],
+["A liquid has:","Definite volume but no fixed shape","No volume","Fixed shape only","No particles","A"],
+["A gas has:","No fixed shape or volume","Fixed shape","Fixed volume only","No motion","A"],
+["Interparticle spaces are generally largest in:","Gases","Solids","All equal","None","A"],
+["Heating usually makes particles:","Move more energetically","Stop moving","Disappear","Become planets","A"],
+["Cooling generally:","Reduces particle motion","Creates atoms","Stops all matter","Creates gravity","A"],
+["Gas can be compressed because its particles have:","Large spaces between them","No mass","No motion","Fixed positions","A"],
+["The particle model helps explain:","Properties of matter","Only calendars","Only planets","Only magnets","A"]
+],
+
+8:[
+["Air is a:","Mixture","Single element","Single compound","Pure metal","A"],
+["A mixture contains substances that are:","Physically combined","Always chemically bonded","Always gases","Always solids","A"],
+["A compound has elements combined in:","Fixed proportions","Any proportions","No proportions","Variable random proportions","A"],
+["A pure substance has:","Definite composition","Always many components","No properties","Only gases","A"],
+["A homogeneous mixture appears:","Uniform","Always layered","Always solid","Always invisible","A"],
+["Minerals occur:","Naturally","Only in laboratories","Only in cells","Only in batteries","A"],
+["Components of many mixtures can be separated by:","Physical methods","Changing gravity","Changing planets","Creating cells","A"],
+["Elements contain:","One type of chemical element","Several compounds only","Only mixtures","Only gases","A"],
+["A compound generally has properties:","Different from its constituent elements","Exactly identical to all components","No properties","Only physical properties","A"],
+["Minerals are important for:","Industry and biological processes","Only calendars","Only mirrors","Nothing useful","A"]
+],
+
+9:[
+["The substance that dissolves is the:","Solute","Solvent","Density","Volume","A"],
+["The substance that dissolves the solute is the:","Solvent","Mass","Pressure","Lens","A"],
+["A homogeneous mixture of solute and solvent is a:","Solution","Element","Mirror","Force","A"],
+["Density equals:","Mass ÷ Volume","Volume ÷ Mass","Mass × Volume","Force ÷ Area","A"],
+["SI unit of mass is:","Kilogram","Newton","Metre","Second","A"],
+["Volume is the space:","Occupied by an object","Contained only in solids","Created by gravity","Reflected by mirrors","A"],
+["Relative density compares:","Density with a reference density","Mass with time","Force with light","Volume with colour","A"],
+["An irregular solid's volume can often be measured using:","Water displacement","A mirror","A magnet only","A calendar","A"],
+["An object tends to float when its average density is:","Less than the fluid under suitable conditions","Always greater","Zero only","Infinite","A"],
+["Solubility describes ability to:","Dissolve in a solvent","Reflect light","Produce force","Become magnetic","A"]
+],
+
+10:[
+["We see a non-luminous object because it:","Reflects light into our eyes","Produces no light and no reflection","Has mass","Has pressure","A"],
+["A concave mirror curves:","Inward","Outward","Straight only","Randomly","A"],
+["A convex mirror gives a:","Wide field of view","Always inverted enlarged image","Real image only","No image","A"],
+["Angle of incidence is equal to angle of:","Reflection","Refraction only","Rotation","Pressure","A"],
+["A convex lens is:","Converging","Diverging","Opaque","A mirror","A"],
+["A concave lens is:","Diverging","Converging","A battery","A cell","A"],
+["A magnifying glass usually uses a:","Convex lens","Concave mirror only","Convex mirror only","Flat metal plate","A"],
+["Mirrors primarily:","Reflect light","Dissolve light","Produce mass","Create pressure","A"],
+["Lenses primarily change light direction through:","Refraction","Friction","Gravity only","Heating only","A"],
+["Convex mirrors are commonly useful for:","Rear-view mirrors","Magnifying glasses","Solar cells only","Thermometers","A"]
+],
+
+11:[
+["The Moon is Earth's:","Natural satellite","Planet","Star","Comet","A"],
+["Moon phases occur because:","The visible sunlit portion changes","The Moon produces changing light","The Moon disappears","Earth stops rotating","A"],
+["A lunar calendar is mainly based on:","Moon cycles","Metal cycles","Wind","Electricity","A"],
+["A solar calendar is based primarily on:","Solar year","Magnetic force","Pressure","Cell division","A"],
+["A luni-solar calendar combines:","Lunar and solar cycles","Electricity and magnetism","Matter and force","Light and pressure","A"],
+["India's national calendar is based on the:","Saka Era","Roman Era","Lunar-only Era","Mars Era","A"],
+["Artificial satellites are:","Human-made objects in orbit","Natural stars","Planets only","Cells","A"],
+["Weather satellites can help observe:","Atmospheric conditions","Cell structure","Friction","Minerals only","A"],
+["Time units are related to:","Regular cycles","Random guesses","Only temperature","Only mass","A"],
+["Some festivals are linked to:","Astronomical or seasonal cycles","Electric resistance only","Density only","Cell walls","A"]
+],
+
+12:[
+["A habitat is:","Natural living environment","Only a cage","A planet","A cell","A"],
+["A population contains organisms of:","The same species","All species only","No species","Only plants and animals together","A"],
+["A community contains:","Different populations","Only one organism","Only rocks","Only air","A"],
+["An ecosystem contains:","Biotic and abiotic components","Only animals","Only plants","Only soil","A"],
+["Producers generally:","Make organic food","Eat all animals","Decompose rocks","Produce no energy","A"],
+["A food chain represents:","Feeding relationships","Planetary motion","Electric current","Mirror reflection","A"],
+["A food web consists of:","Interconnected food chains","Only one species","Only plants","Only decomposers","A"],
+["The first trophic level is occupied by:","Producers","Primary consumers","Secondary consumers","Decomposers only","A"],
+["Pollution can:","Damage ecosystems","Always improve habitats","Stop gravity","Create cells","A"],
+["Biodiversity means variety of:","Life","Rocks only","Calendars","Forces","A"]
+],
+
+13:[
+["Earth is suitable for life partly because it has:","Liquid water and suitable environmental conditions","No atmosphere","No sunlight","No chemical elements","A"],
+["The number of planets in our Solar System is:","8","7","9","10","A"],
+["The planet closest to the Sun is:","Mercury","Earth","Mars","Neptune","A"],
+["Earth's atmosphere helps:","Support life and regulate conditions","Remove all water","Stop all sunlight","Create no gases","A"],
+["Asexual reproduction involves:","One parent","Always two parents","No organism","Only plants","A"],
+["Sexual reproduction generally increases:","Genetic variation","Uniformity only","Mass","Gravity","A"],
+["Reproduction is important because it:","Continues populations","Stops life","Removes variation","Creates planets","A"],
+["Habitat destruction can:","Threaten biodiversity","Always increase biodiversity","Create oceans","Stop pollution","A"],
+["One major threat to life-supporting systems is:","Pollution","Reflection","Density","Magnetism only","A"],
+["Conservation aims to:","Protect organisms and ecosystems","Destroy habitats","Increase pollution","Remove biodiversity","A"]
+]
+
+};
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+function hideAll(){
+ document.getElementById("homePage").classList.add("hidden");
+ document.getElementById("chapterPage").classList.add("hidden");
+ document.getElementById("importantPage").classList.add("hidden");
+ document.getElementById("mcqPage").classList.add("hidden");
+}
+
+function showHome(){
+ hideAll();
+ document.getElementById("homePage").classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+
+function showChapters(){
+ showHome();
+ document.getElementById("homeSearch").focus();
+}
+
+function showImportant(){
+ hideAll();
+ document.getElementById("importantPage").classList.remove("hidden");
+ renderImportant();
+ window.scrollTo(0,0);
+}
+
+function showMCQs(){
+ hideAll();
+ document.getElementById("mcqPage").classList.remove("hidden");
+ renderMCQs();
+ window.scrollTo(0,0);
+}
+
+/* =========================================================
+   CHAPTER CARDS
+========================================================= */
+
+function renderCards(list=chapters){
+ const box=document.getElementById("chapterCards");
+ box.innerHTML="";
+
+ list.forEach(ch=>{
+  const div=document.createElement("div");
+  div.className="card";
+  div.innerHTML=`
+   <button class="chapterBtn" onclick="openChapter(${ch.id})">
+    <h3>Chapter ${ch.id}</h3>
+    <h3>${ch.title}</h3>
+    <p>${ch.summary}</p>
+    <p><b>${ch.topics.length} topics</b> • Notes • Questions • MCQs</p>
+   </button>`;
+  box.appendChild(div);
+ });
+}
+
+function searchChapters(){
+ const q=document.getElementById("homeSearch").value.toLowerCase().trim();
+
+ if(!q){
+  renderCards();
+  return;
+ }
+
+ const result=chapters.filter(ch=>{
+  return ch.title.toLowerCase().includes(q) ||
+   ch.topics.some(t=>t[0].toLowerCase().includes(q)||t[1].toLowerCase().includes(q));
+ });
+
+ renderCards(result);
+}
+
+/* =========================================================
+   CHAPTER READER
+========================================================= */
+
+function openChapter(id){
+ const ch=chapters.find(x=>x.id===id);
+ if(!ch)return;
+
+ hideAll();
+ document.getElementById("chapterPage").classList.remove("hidden");
+
+ let html=`
+ <div class="chapter-header">
+  <div class="badge">Chapter ${ch.id}</div>
+  <h2>${ch.title}</h2>
+  <p>${ch.summary}</p>
+ </div>
+
+ <div class="toolbar">
+  <button onclick="highlightSelection()">🟨 Highlight</button>
+  <button onclick="underlineSelection()">U Underline</button>
+  <button onclick="clearSelectionMark()">✖ Clear Mark</button>
+  <button onclick="saveMarks()">💾 Save Marks</button>
+  <button onclick="clearMarks()">🗑 Clear Saved Marks</button>
+ </div>
+
+ <article id="reader" class="section">
+  <h3>Complete Notes</h3>`;
+
+ ch.topics.forEach((topic,index)=>{
+  html+=`
+  <div class="topic" data-topic="${index}">
+   <h4>${index+1}. ${topic[0]}</h4>
+   <p>${topic[1]}</p>
+  </div>`;
+ });
+
+ html+=`
+  <div class="tip">
+   <b>Exam Tip:</b> Learn the definitions first, understand the explanation,
+   and then practise the important questions and MCQs.
+  </div>
+ </article>
+
+ <div class="section">
+  <h3>Important Questions — Chapter ${ch.id}</h3>`;
+
+ importantQuestions[ch.id].forEach((q,i)=>{
+  html+=`
+  <div class="question">
+   <b>Q${i+1}. ${q[0]}</b>
+   <div class="answer"><b>Answer:</b> ${q[1]}</div>
+  </div>`;
+ });
+
+ html+=`
+ </div>
+
+ <div class="section">
+  <h3>MCQs — Chapter ${ch.id}</h3>`;
+
+ mcqs[ch.id].forEach((m,i)=>{
+  html+=`
+  <div class="mcq">
+   <b>${i+1}. ${m[0]}</b>
+   <span class="option">A. ${m[1]}</span>
+   <span class="option">B. ${m[2]}</span>
+   <span class="option">C. ${m[3]}</span>
+   <span class="option">D. ${m[4]}</span>
+  </div>`;
+ });
+
+ html+=`
+ <div class="answerKey">
+  <h3>Answer Key</h3>
+  <p>${mcqs[ch.id].map((m,i)=>`<b>${i+1}.</b> ${m[5]}`).join(" &nbsp; | &nbsp; ")}</p>
+ </div>
+ </div>`;
+
+ document.getElementById("chapterContent").innerHTML=html;
+
+ restoreMarks(ch.id);
+ saveProgress(ch.id);
+
+ window.scrollTo(0,0);
+}
+
+/* =========================================================
+   IMPORTANT QUESTIONS PAGE
+========================================================= */
+
+function renderImportant(){
+ let html="";
+
+ chapters.forEach(ch=>{
+  html+=`
+  <div class="section">
+   <h3>Chapter ${ch.id}: ${ch.title}</h3>`;
+
+  importantQuestions[ch.id].forEach((q,i)=>{
+   html+=`
+   <div class="question">
+    <b>Q${i+1}. ${q[0]}</b>
+    <div class="answer"><b>Answer:</b> ${q[1]}</div>
+   </div>`;
+  });
+
+  html+=`</div>`;
+ });
+
+ document.getElementById("importantContent").innerHTML=html;
+}
+
+/* =========================================================
+   MCQ PAGE
+========================================================= */
+
+function renderMCQs(){
+ let html="";
+
+ chapters.forEach(ch=>{
+  html+=`
+  <div class="section">
+   <h3>Chapter ${ch.id}: ${ch.title}</h3>`;
+
+  mcqs[ch.id].forEach((m,i)=>{
+   html+=`
+   <div class="mcq">
+    <b>${i+1}. ${m[0]}</b>
+    <span class="option">A. ${m[1]}</span>
+    <span class="option">B. ${m[2]}</span>
+    <span class="option">C. ${m[3]}</span>
+    <span class="option">D. ${m[4]}</span>
+   </div>`;
+  });
+
+  html+=`
+   <div class="answerKey">
+    <h3>Answer Key — Chapter ${ch.id}</h3>
+    <p>${mcqs[ch.id].map((m,i)=>`<b>${i+1}.</b> ${m[5]}`).join(" &nbsp; | &nbsp; ")}</p>
+   </div>
+  </div>`;
+ });
+
+ document.getElementById("mcqContent").innerHTML=html;
+}
+
+/* =========================================================
+   TEXT HIGHLIGHT / UNDERLINE
+   Saved locally.
+========================================================= */
+
+let currentChapter=0;
+
+function highlightSelection(){
+ const sel=window.getSelection();
+
+ if(!sel || sel.rangeCount===0 || sel.isCollapsed){
+  alert("Select some text first.");
+  return;
+ }
+
+ const range=sel.getRangeAt(0);
+
+ if(!document.getElementById("reader") ||
+    !document.getElementById("reader").contains(range.commonAncestorContainer)){
+  alert("Please select text from the notes.");
+  return;
+ }
+
+ const mark=document.createElement("mark");
+ mark.className="user-highlight";
+
+ try{
+  range.surroundContents(mark);
+ }catch(e){
+  const fragment=range.extractContents();
+  mark.appendChild(fragment);
+  range.insertNode(mark);
+ }
+
+ sel.removeAllRanges();
+ saveMarks();
+}
+
+function underlineSelection(){
+ const sel=window.getSelection();
+
+ if(!sel || sel.rangeCount===0 || sel.isCollapsed){
+  alert("Select some text first.");
+  return;
+ }
+
+ const range=sel.getRangeAt(0);
+
+ if(!document.getElementById("reader") ||
+    !document.getElementById("reader").contains(range.commonAncestorContainer)){
+  alert("Please select text from the notes.");
+  return;
+ }
+
+ const span=document.createElement("span");
+ span.className="user-underline";
+
+ try{
+  range.surroundContents(span);
+ }catch(e){
+  const fragment=range.extractContents();
+  span.appendChild(fragment);
+  range.insertNode(span);
+ }
+
+ sel.removeAllRanges();
+ saveMarks();
+}
+
+function clearSelectionMark(){
+ const sel=window.getSelection();
+
+ if(!sel || sel.rangeCount===0 || sel.isCollapsed){
+  alert("Select marked text first.");
+  return;
+ }
+
+ const range=sel.getRangeAt(0);
+
+ if(!document.getElementById("reader").contains(range.commonAncestorContainer)){
+  return;
+ }
+
+ const elements=document.querySelectorAll("#reader mark.user-highlight,#reader span.user-underline");
+
+ elements.forEach(el=>{
+  if(range.intersectsNode(el)){
+   el.replaceWith(...el.childNodes);
+  }
+ });
+
+ saveMarks();
+}
+
+/* =========================================================
+   MARK STORAGE
+========================================================= */
+
+function saveMarks(){
+ const reader=document.getElementById("reader");
+ if(!reader || !currentChapter)return;
+
+ localStorage.setItem(
+  "scienceSphereMarks_"+currentChapter,
+  reader.innerHTML
+ );
+}
+
+function restoreMarks(id){
+ currentChapter=id;
+
+ const saved=localStorage.getItem("scienceSphereMarks_"+id);
+ if(!saved)return;
+
+ const reader=document.getElementById("reader");
+
+ if(reader){
+  const originalToolbar=document.querySelector(".toolbar");
+  reader.innerHTML=saved;
+ }
+}
+
+function clearMarks(){
+ if(!currentChapter)return;
+
+ if(!confirm("Clear all saved highlights and underlines from this chapter?")){
+  return;
+ }
+
+ localStorage.removeItem("scienceSphereMarks_"+currentChapter);
+
+ const ch=chapters.find(x=>x.id===currentChapter);
+
+ if(ch){
+  let notes=`<h3>Complete Notes</h3>`;
+
+  ch.topics.forEach((topic,index)=>{
+   notes+=`
+   <div class="topic" data-topic="${index}">
+    <h4>${index+1}. ${topic[0]}</h4>
+    <p>${topic[1]}</p>
+   </div>`;
+  });
+
+  notes+=`
+   <div class="tip">
+    <b>Exam Tip:</b> Learn definitions first, understand explanations,
+    and practise questions and MCQs.
+   </div>`;
+
+  document.getElementById("reader").innerHTML=notes;
+ }
+}
+
+/* =========================================================
+   READING PROGRESS
+========================================================= */
+
+function saveProgress(id){
+ let p=JSON.parse(localStorage.getItem("scienceSphereProgress")||"[]");
+
+ if(!p.includes(id)){
+  p.push(id);
+  localStorage.setItem("scienceSphereProgress",JSON.stringify(p));
+ }
+
+ updateProgress();
+}
+
+function updateProgress(){
+ const p=JSON.parse(localStorage.getItem("scienceSphereProgress")||"[]");
+ const percent=Math.round((p.length/chapters.length)*100);
+
+ const bar=document.getElementById("progressBar");
+
+ if(bar){
+  bar.style.width=percent+"%";
+ }
+}
+
+/* =========================================================
+   KEYBOARD SHORTCUTS
+========================================================= */
+
+document.addEventListener("keydown",function(e){
+
+ if(e.ctrlKey && e.key.toLowerCase()==="h"){
+  e.preventDefault();
+  highlightSelection();
+ }
+
+ if(e.ctrlKey && e.key.toLowerCase()==="u"){
+  e.preventDefault();
+  underlineSelection();
+ }
+
+});
+
+/* =========================================================
+   START APP
+========================================================= */
+
+renderCards();
+checkLogin();
+updateProgress();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "ScienceSphere 8",
+  "short_name": "ScienceSphere 8",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#082b52",
+  "theme_color": "#126b83",
+  "description": "Class 8 Science Learning App",
+  "icons": [
+    {
+      "src": "icons/logo.png",
+      "sizes": "1254x1254",
+      "type": "image/png"
+    }
+  ]
+}
