@@ -10,8 +10,6 @@
 <meta name="theme-color" content="#123b6d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="icon" type="image/png" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
 <title>ScienceSphere 8</title>
 
 <style>
@@ -309,6 +307,21 @@ footer p{margin:5px}
  .toolbar{top:111px}
  .hero,.section{padding:18px}
 }
+
+/* SCIENCESPHERE 8 — REDESIGNED INTERFACE */
+:root{--bg:#f4f7fb;--surface:#fff;--surface2:#edf3f9;--ink:#172b45;--muted:#64748b;--brand:#1456a0;--brand2:#168cba;--line:#dce5ef;--accent:#f0a72e;--good:#16824a;--bad:#c33c4b;--shadow:0 12px 34px rgba(24,54,91,.09)}
+:root[data-theme="dark"]{--bg:#101a2b;--surface:#17263b;--surface2:#20334d;--ink:#edf4ff;--muted:#b2c2d7;--brand:#76b8ff;--brand2:#56c7dc;--line:#304761;--accent:#ffc15b;--good:#5bd49a;--bad:#ff8290;--shadow:0 12px 34px rgba(0,0,0,.25)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.7;transition:background .2s,color .2s}button,input{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:1000;background:var(--surface);color:var(--ink);padding:12px clamp(12px,3vw,38px) 14px;border-bottom:1px solid var(--line);box-shadow:0 6px 22px rgba(20,50,85,.06)}
+.header{max-width:1450px;margin:auto;display:grid;grid-template-columns:82px 1fr 82px;align-items:center;gap:18px}.logo{width:76px;height:76px;object-fit:contain;border-radius:18px;background:white;padding:3px;box-shadow:0 4px 15px rgba(14,55,100,.12)}.title{text-align:center}.title h1{margin:0;font-size:clamp(25px,3vw,38px);font-weight:850;letter-spacing:-1.2px;color:var(--brand)}.title p{margin:0;color:var(--muted);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+nav{max-width:1450px;margin:12px auto 0;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}nav button{border:1px solid var(--line);border-radius:999px;padding:9px 17px;background:var(--surface2);color:var(--ink);font-weight:700;transition:.18s}nav button:hover,nav button:focus-visible{background:var(--brand);color:white;border-color:var(--brand);transform:translateY(-1px)}
+.container{max-width:1450px;margin:auto;padding:30px clamp(14px,3vw,38px) 65px}.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#0e3d77,#147fa8);color:white;border-radius:28px;padding:clamp(24px,4vw,48px);box-shadow:var(--shadow);margin-bottom:26px}.hero:after{content:"✦";position:absolute;right:6%;top:-30px;font-size:180px;color:#ffffff13}.hero h2{font-size:clamp(27px,4vw,42px);margin:0 0 8px;color:white}.hero strong{color:#ffd27b}.hero p{max-width:820px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:17px}.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:0;box-shadow:var(--shadow);transition:transform .18s,border-color .18s;overflow:hidden}.card:hover{transform:translateY(-4px);border-color:var(--brand2)}.chapterBtn{width:100%;height:100%;border:0;background:transparent;text-align:left;padding:22px;color:var(--ink)}.chapterBtn h3:first-child{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:32px;padding:0 10px;border-radius:10px;background:var(--surface2);color:var(--brand);font-size:13px}.chapterBtn h3:nth-child(2){color:var(--ink);font-size:19px;line-height:1.35}.chapterBtn p{color:var(--muted)}
+.hidden{display:none!important}.chapter-header{background:linear-gradient(120deg,#103c72,#1684a8);color:white;padding:28px;border-radius:24px;margin-bottom:20px}.chapter-header h2{margin:0;font-size:clamp(25px,3vw,34px)}.badge{display:inline-block;padding:4px 12px;border-radius:99px;background:#ffffff24;margin-top:8px}.section{background:var(--surface);margin:18px 0;padding:clamp(18px,3vw,30px);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}.section h3{color:var(--brand);border-bottom:1px solid var(--line);padding-bottom:10px}.section h4{color:var(--brand2)}.topic{margin:18px 0;padding:17px 19px;border-left:4px solid var(--brand2);background:var(--surface2);border-radius:0 14px 14px 0}.topic h4{margin-top:0}.formula{background:var(--surface2);border:1px solid var(--line);padding:13px;border-radius:12px;font-weight:750}.tip{background:color-mix(in srgb,var(--accent) 15%,var(--surface));border-left:4px solid var(--accent);padding:13px;border-radius:10px}.question{margin:15px 0;padding:18px;background:var(--surface2);border-radius:14px;border:1px solid var(--line)}.answer{margin-top:10px;padding:13px;background:color-mix(in srgb,var(--good) 11%,var(--surface));border-left:4px solid var(--good);border-radius:9px}
+.mcq-chapter-head{padding:4px 0 16px}.mcq-chapter-head>span{font-size:11px;font-weight:850;letter-spacing:2px;color:var(--brand2)}.mcq-chapter-head h3{margin:3px 0 5px;font-size:23px}.mcq-chapter-head p{color:var(--muted);margin:0}.mcq{min-width:0;margin:16px 0;padding:18px;border:1px solid var(--line);border-radius:17px;background:var(--surface2)}.mcq legend{font-weight:800;padding:0 7px;max-width:100%}.option{display:flex;align-items:center;gap:11px;margin:8px 0;padding:11px 13px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.15s}.option:hover{border-color:var(--brand2);background:color-mix(in srgb,var(--brand2) 8%,var(--surface))}.option input{accent-color:var(--brand);width:17px;height:17px;flex:0 0 auto}.option-letter{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:8px;background:var(--surface2);font-size:12px;font-weight:850;color:var(--brand)}.mcq-feedback{font-weight:750;margin-top:10px;color:var(--muted)}.mcq.is-correct{border-color:var(--good)}.mcq.is-correct .mcq-feedback{color:var(--good)}.mcq.is-incorrect{border-color:var(--bad)}.mcq.is-incorrect .mcq-feedback{color:var(--bad)}.check-mcq-btn,.primary{border:0;border-radius:12px;padding:12px 20px;background:linear-gradient(110deg,#1257a1,#1388ae);color:white;font-weight:800;box-shadow:0 7px 17px rgba(20,90,150,.2)}.check-mcq-btn:hover,.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}.mcq-result{margin-top:16px;padding:18px;border:1px solid color-mix(in srgb,var(--good) 40%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--good) 9%,var(--surface))}.mcq-result h4{margin:0 0 10px;color:var(--good)}.result-stats{display:flex;gap:10px;flex-wrap:wrap}.result-stats span{padding:8px 13px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}.result-stats b{font-size:20px;color:var(--brand)}
+.toolbar{position:sticky;top:142px;z-index:900;background:var(--surface);padding:10px;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);display:flex;flex-wrap:wrap;gap:8px;margin-bottom:15px}.toolbar button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);padding:8px 12px;border-radius:9px}.search,.loginBox input{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink);outline:none}.search:focus,.loginBox input:focus{border-color:var(--brand2);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand2) 16%,transparent)}#reader{user-select:text}mark.user-highlight{background:#fff176;color:#172b45;padding:1px 2px;border-radius:2px}.user-underline{text-decoration:underline;text-decoration-thickness:2px}footer{background:#102f57;color:white;text-align:center;padding:30px 15px}footer p{margin:5px}
+#loginScreen{position:fixed;inset:0;z-index:5000;background:radial-gradient(circle at 20% 15%,#248ab7,#103565 60%,#0b2345);display:flex;justify-content:center;align-items:center;padding:20px}.loginBox{width:min(450px,100%);background:#fff;color:#172b45;padding:32px;border-radius:28px;text-align:center;box-shadow:0 20px 65px #0006}.loginLogo{width:112px;height:112px;border-radius:22px;object-fit:contain}.loginBox h1{color:#1456a0}.loginBox input{margin:10px 0 14px;color:#172b45;background:#fff}.loginBox .small{font-size:12px;color:#64748b}
+@media(max-width:600px){.header{grid-template-columns:54px 1fr 54px;gap:8px}.logo{width:52px;height:52px;border-radius:13px}.title h1{font-size:23px}.title p{font-size:9px;letter-spacing:1px}nav{gap:6px}nav button{padding:8px 11px;font-size:13px}.container{padding-top:18px}.hero{border-radius:20px}.toolbar{top:120px}.option{align-items:flex-start}.section{border-radius:17px}}
+
 </style>
 </head>
 
@@ -345,6 +358,7 @@ footer p{margin:5px}
   <button onclick="showImportant()">Important Questions</button>
   <button onclick="showMCQs()">MCQs</button>
   <button onclick="logout()">Logout</button>
+  <button id="themeToggle" onclick="toggleTheme()" aria-label="Toggle theme">☾ Dark mode</button>
  </nav>
 </header>
 
@@ -1197,33 +1211,40 @@ function renderImportant(){
 
 function renderMCQs(){
  let html="";
-
  chapters.forEach(ch=>{
-  html+=`
-  <div class="section">
-   <h3>Chapter ${ch.id}: ${ch.title}</h3>`;
-
+  html+=`<div class="section mcq-chapter" id="mcq-ch-${ch.id}">
+   <div class="mcq-chapter-head"><span>CHAPTER ${ch.id}</span><h3>${ch.title}</h3><p>Choose one answer for each question, then check your answers.</p></div>`;
   mcqs[ch.id].forEach((m,i)=>{
-   html+=`
-   <div class="mcq">
-    <b>${i+1}. ${m[0]}</b>
-    <span class="option">A. ${m[1]}</span>
-    <span class="option">B. ${m[2]}</span>
-    <span class="option">C. ${m[3]}</span>
-    <span class="option">D. ${m[4]}</span>
-   </div>`;
+   html+=`<fieldset class="mcq" data-chapter="${ch.id}" data-q="${i}">
+    <legend>${i+1}. ${m[0]}</legend>
+    ${[1,2,3,4].map((n)=>`<label class="option"><input type="radio" name="mcq-${ch.id}-${i}" value="${'ABCD'[n-1]}"><span class="option-letter">${'ABCD'[n-1]}</span><span>${m[n]}</span></label>`).join('')}
+    <div class="mcq-feedback" aria-live="polite"></div>
+   </fieldset>`;
   });
-
-  html+=`
-   <div class="answerKey">
-    <h3>Answer Key — Chapter ${ch.id}</h3>
-    <p>${mcqs[ch.id].map((m,i)=>`<b>${i+1}.</b> ${m[5]}`).join(" &nbsp; | &nbsp; ")}</p>
-   </div>
-  </div>`;
+  html+=`<button class="check-mcq-btn" onclick="checkChapterMCQs(${ch.id})">✓ Check My Answers</button>
+   <div class="mcq-result hidden" id="mcq-result-${ch.id}" aria-live="polite"></div></div>`;
  });
-
  document.getElementById("mcqContent").innerHTML=html;
 }
+
+function checkChapterMCQs(chapterId){
+ const questions=mcqs[chapterId]||[];
+ let correct=0, incorrect=0, unanswered=0;
+ const correctNos=[], incorrectNos=[];
+ questions.forEach((m,i)=>{
+  const card=document.querySelector(`.mcq[data-chapter="${chapterId}"][data-q="${i}"]`);
+  const selected=card.querySelector('input[type="radio"]:checked');
+  const feedback=card.querySelector('.mcq-feedback');
+  card.classList.remove('is-correct','is-incorrect');
+  if(!selected){ unanswered++; incorrect++; incorrectNos.push(i+1); feedback.textContent=`Not answered. Correct answer: ${m[5]}.`; card.classList.add('is-incorrect'); }
+  else if(selected.value===m[5]){ correct++; correctNos.push(i+1); feedback.textContent='Correct answer ✓'; card.classList.add('is-correct'); }
+  else{ incorrect++; incorrectNos.push(i+1); feedback.textContent=`Incorrect. Correct answer: ${m[5]}.`; card.classList.add('is-incorrect'); }
+ });
+ const result=document.getElementById(`mcq-result-${chapterId}`);
+ result.classList.remove('hidden');
+ result.innerHTML=`<h4>Chapter ${chapterId} Result</h4><div class="result-stats"><span><b>${correct}</b> Correct</span><span><b>${incorrect}</b> Incorrect</span><span><b>${unanswered}</b> Unanswered</span></div><p><b>Correct question numbers:</b> ${correctNos.length?correctNos.join(', '):'None'}</p><p><b>Incorrect question numbers:</b> ${incorrectNos.length?incorrectNos.join(', '):'None'}</p>`;
+}
+
 
 /* =========================================================
    TEXT HIGHLIGHT / UNDERLINE
@@ -1431,6 +1452,25 @@ renderCards();
 checkLogin();
 updateProgress();
 
+</script>
+
+
+<script>
+(function(){
+ const saved=localStorage.getItem('scienceSphereTheme')||'light';
+ document.documentElement.setAttribute('data-theme',saved);
+ window.addEventListener('DOMContentLoaded',updateThemeButton);
+})();
+function updateThemeButton(){
+ const btn=document.getElementById('themeToggle');
+ if(btn) btn.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀ Light mode':'☾ Dark mode';
+}
+function toggleTheme(){
+ const next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+ document.documentElement.setAttribute('data-theme',next);
+ localStorage.setItem('scienceSphereTheme',next);
+ updateThemeButton();
+}
 </script>
 
 </body>
